@@ -1,10 +1,104 @@
 [[Translation:en/Manual/NewGRF]]
 
 {{zh/Manual/目录}}
-{{zh/过时信息}}
+{{zh/翻译|origin= zh/Manual/安装
+|from  = en
+|to    = zh
+|Percentage = 10
+}}
 
 NewGRF意指新图形资源文件（New Graphics Resource File），是一个修改游戏的通用接口。从OpenTTD 1.2.0版本开始，32位图形同样通过NewGRF提供支持。
 
 '''NewGRF'''是将新的或修改过的图形、车辆、建筑物、货物、轨道类型、对象及工业引入原始OpenTTD的方法。您可以下载NewGRF文件，并在开始一局新游戏之前选择激活NewGRF以引入新内容。 与[[en/Archive/Manual/Settings/Advanced Settings|高级选项(en)]]可以在一局游戏进行的过程中进行修改不同，NewGRF文件必须在开始新游戏之前载入，才能保证正常作用。“NewGRF”这个称呼代表的是加入到GRF文件（运输大亨图形资源文件），可以改变游戏图形与行为的新内容。NewGRF是在OpenTTD与[[en/Archive/OpenTTD/TTDPatch|TTDPatch(en)]]之间共享的文件格式，并且几乎完全兼容两者。
 
 对于在OpenTTD中导入GRF文件时的常见问题，请参阅[[en/Archive/Community/NewGRF FAQ|NewGRF FAQ(en)]].
+
+==Getting NewGRFs==
+=== Online content ===
+The most common and convenient way to obtain NewGRFs is by using the ingame [[en/Manual/Online content|online content download]] feature. Most NewGRF can be found there. There exists also a NewGRF [http://www.tt-forums.net/viewforum.php?f=26 <nowiki>development forum</nowiki>] where you may find development versions of some NewGRFs, as well as a wiki [[en/Community/NewGRF/Main Page]] which links to both many of the NewGRFs and other repositories.
+
+=== Manual install ===
+If you want to use NewGRFs obtained from other locations, which are not available from the online content download, you need to manually install them into the correct place. A NewGRF is a single file (with the extension .grf) for example: "grvts.grf". To install a NewGRF:
+#Download the NewGRF (.grf) file.
+#Move (and uncompress) the NewGRF file to the newgrf directory of your OpenTTD installation.
+:*This will often be:
+::C:\My Documents\newgrf (Windows 95, 98, ME)
+::C:\Documents and Settings\<username>\My Documents\OpenTTD\newgrf (Windows 2000, XP)
+::C:\Users\<username>\Documents\OpenTTD\newgrf (Windows Vista, 7, 10)
+::~/.openttd/newgrf (Linux, BSD)
+::~/Documents/OpenTTD/newgrf (OSX)
+
+==Activating NewGRFs==
+1.   In the main menu, click "NewGRF Settings".
+[[File:en/Manual/Main window (NewGRF Settings).png|Main window (NewGRF Settings)|center]]
+
+The interface changed between OpenTTD 1.0 and 1.1, thus both will be presented here after one another:
+
+2.   Select a NewGRF from the 'inactive NewGRFs files' and press "Add" or simply double click on it. On small screens it looks like
+[[File:en/Manual/Newgrf addnew.png|NewGRF settings window (small)|center]]
+and on big screens it more conveniently expands to:
+[[File:en/Manual/Newgrf config big.png|NewGRF settings window (big)|center]]
+3.   Configure an active newgrf's parameter, if needed: Select it from the 'active newgrf files' list and choose the 'parameter' button. The result may look similar to
+[[File:en/Manual/Newgrf parameter.png|NewGRF parameter window|center]]
+4.   Optionally you may choose to save the selection of newgrfs (along with their configuration parameters) or load such list by making use of the NewGRF presets:
+[[File:en/Manual/Newgrf preset.png|Saving a NewGRF preset|center]]
+
+== To Combine or Not To Combine ==
+OpenTTD allows you to select up to 255 different NewGRFs for each new game you start. However, you can't just make a random selection of what to add; a bit of planning is required. Not all NewGRFs are compatible with each other and sometimes you need multiple NewGRFs that complement each other. Below is an overview of different types of NewGRFs together with some comments on what you should and should not combine.
+; Vehicles
+* One of each (train set, road vehicle set, ship set, aircraft set) gives the best results.
+* More than one of the same type is possible, but may result in significant cost and other differences between vehicles from different sets.
+* The upper limit is 64000 different vehicles across all vehicle types.
+; Stations
+* As much as you want until you reach the upper limit of 255 different station classes.
+; Canals/rivers
+* Only one at a time.
+; Bridges
+* In case of more than one, some sets will end up overwriting each other. This gives no technical problems, so feel free to experiment.
+* Bridge sets will always modify both road and rail bridges, due to the way they're implemented.
+* The upper limit is 13 different bridge types (the same as in the default set).
+; Houses
+* Only one at a time for the best results.
+* Combining more than one is possible, up to the upper limit of 255 different houses per NewGRF and 512 different houses total.
+; Industries
+* Only one at a time. Exception: one or more of ECS Vectors.
+* Some industry sets are designed to modify the default industries. The one at a time rule applies here as well: do not combine with other industry sets.
+* Even outside of ECS, some industry sets are designed to modify and/or complement other industry sets. 
+* The upper limit is 128 industries per NewGRF, 240 industries total, 64 cargo types total, and 16 different cargo types of I/O per industry type.
+; Airports
+* As much as you want until you reach the upper limit of 128 different airports.
+; Objects
+* As much as you want until you reach the upper limit of 64000 different objects and 255 different object classes.
+; Railtypes (track sets)
+* As much as you want until you reach the upper limit of 64 different railtypes. This includes the four default railtypes, which cannot all be undefined.
+* Some track sets are specifically designed for specific train sets.
+; Roadtypes (road and tramway sets)
+* As much as you want until you reach the upper limit of 64 different roadtypes. This includes the default road and tram types, which cannot be undefined.
+* Some road and tramway sets are specifically designed for specific road vehicle sets.
+
+Many NewGRFs will warn if you make invalid combinations and will possibly disable themselves. It is recommended to check the NewGRF configuration after starting a new game (via Tools menu). If there are problems, it is recommended to abandon the game, fix the problems, and start a new game. For random games you can regenerate the same map when using the same random seed and keeping the other settings identical in the map generator. After starting a game you can obtain its random seed by typing <code>getseed</code> in the [[en/Manual/Console]].
+
+== 8 bit vs 32 bit graphics ==
+{{en/Feature|1.2}}
+As of OpenTTD 1.2.0, NewGRFs can contain not only the usual 8 bit graphics, but also 32 bit graphics. With this change, NewGRFs are in fact the only way to supply 32 bit graphics to OpenTTD 1.2.0 or newer. From this point forward, NewGRFs are also able to supply different graphics for the different zoom levels.
+
+See the [[en/Community/NewGRF/Playing with 32 bpp graphics]] for a list of 32 bit graphics available to OpenTTD 1.2.0 and newer.
+
+==Closing remarks==
+Now, whenever you start a new game, the choice of NewGRFs will become active, and whatever changes they make to the game will become effective. However changing these settings will have no effect on existing savegames as newgrfs are an integral part of a savegame and the list of used newgrfs is stored within it.
+
+[[File:en/Manual/Newgrfexampless.png|thumb|600px|center|A screenshot showing use of newgrf files including UKRS and Newstations]]
+
+The order of (active) NewGRFs is important in determining how different NewGRFs interact. A NewGRF lower in the list overrides the effects of a NewGRF further up in the list. Some NewGRFs will even disable themselves if you load them in the wrong order (such as ECS Vectors, as shown below).
+
+[[File:en/Manual/ECS wrong load order.png|thumb|579px|center|What happens if you load NewGRFs in the wrong order?]]
+
+== External links ==
+
+* [http://grfcrawler.tt-forums.net/ GRFCrawler] A non-comprehensive database of available NewGRFs
+* [http://newgrf-specs.tt-wiki.net/wiki/Main_Page NewGraphicSpecs] Specs of the GRF Format
+* [http://www.tt-forums.net/viewforum.php?f=66 NewGRF forum]
+
+
+
+[[Category:en/Manual/Settings & Preferences]]
